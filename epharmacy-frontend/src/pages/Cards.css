@@ -1,3 +1,22 @@
+.cards-page {
+  max-width: 820px;
+}
+
 .cards-page .panel {
   margin-bottom: 24px;
+}
+
+.cards-page .list-row {
+  position: relative;
+  overflow: hidden;
+}
+
+.cards-page .list-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--pine) 0%, var(--amber) 100%);
 }

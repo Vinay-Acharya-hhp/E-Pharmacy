@@ -1,6 +1,5 @@
 .profile {
-  max-width: 760px;
-  padding: 40px 28px 96px;
+  max-width: 800px;
 }
 
 .profile__header {
@@ -27,30 +26,45 @@
 }
 
 .profile-panel {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
-  padding: 22px;
-  margin-bottom: 20px;
+  padding: clamp(20px, 3vw, 28px);
+  margin-bottom: 22px;
 }
 
 .profile__quicklinks {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: 14px;
+  margin-bottom: 26px;
 }
 
 .list-row--link {
   text-decoration: none;
   color: var(--ink);
   cursor: pointer;
-  transition: border-color 0.15s ease;
+  transition:
+    border-color 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
 }
 
 .list-row--link:hover {
   border-color: var(--pine);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+}
+
+.list-row--link > .icon {
+  color: var(--ink-muted);
+  transition: transform 0.2s var(--ease-out), color 0.2s ease;
+}
+
+.list-row--link:hover > .icon {
+  color: var(--pine);
+  transform: translateX(3px);
 }
 
 @media (max-width: 640px) {
@@ -60,21 +74,29 @@
 }
 
 .profile-summary {
-  border-bottom: 1px solid var(--line);
+  background: var(--sage-soft);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
   display: grid;
-  gap: 6px;
-  grid-template-columns: 120px 1fr;
-  margin-bottom: 20px;
-  padding-bottom: 18px;
+  gap: 10px 16px;
+  grid-template-columns: 130px 1fr;
+  margin-bottom: 22px;
+  padding: 16px 18px;
 }
 
 .profile-summary span {
-  color: var(--ink-soft);
-  font-size: 0.86rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  align-self: center;
 }
 
 .profile-summary strong {
   font-weight: 600;
+  color: var(--pine-dark);
 }
 
 .profile__status,
@@ -99,5 +121,6 @@
 
   .profile-summary {
     grid-template-columns: 1fr;
+    gap: 4px;
   }
 }

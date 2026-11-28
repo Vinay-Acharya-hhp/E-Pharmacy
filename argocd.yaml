@@ -1,0 +1,17 @@
+project: default
+source:
+  repoURL: https://github.com/Vinay-Acharya-hhp/aws-gitops.git
+  path: .
+  targetRevision: main
+  helm:
+    valueFiles:
+      - values.yaml
+destination:
+  server: https://kubernetes.default.svc
+  namespace: epharmacy
+syncPolicy:
+  automated:
+    prune: true
+    selfHeal: true
+  syncOptions:
+    - CreateNamespace=true

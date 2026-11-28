@@ -1,40 +1,50 @@
 .foot {
-  background: var(--pine-dark);
+  background:
+    radial-gradient(600px 260px at 10% 0%, rgba(226, 155, 49, 0.08), transparent 65%),
+    linear-gradient(180deg, var(--pine-dark) 0%, var(--pine-deep) 100%);
   color: var(--sage-dim);
-  margin-top: 64px;
+  border-top: 1px solid rgba(226, 155, 49, 0.32);
+  margin-top: 72px;
 }
 
 .foot__inner {
   display: flex;
   flex-wrap: wrap;
-  gap: 40px;
+  gap: 44px;
   justify-content: space-between;
-  padding: 48px 28px 32px;
+  padding: 54px clamp(16px, 3vw, 28px) 36px;
 }
 
 .foot__brand {
   display: flex;
-  gap: 12px;
-  max-width: 280px;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 300px;
+}
+
+.foot__brand .nav__mark {
+  background: url("/rx.svg") center / cover no-repeat;
+  border: 1px solid rgba(247, 243, 234, 0.16);
 }
 
 .foot__word {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
+  font-weight: 600;
   color: var(--parchment);
-  margin: 2px 0 4px;
+  margin: 0 0 6px;
 }
 
 .foot__tag {
-  font-size: 0.84rem;
-  color: var(--sage-dim);
-  opacity: 0.8;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: rgba(220, 232, 223, 0.78);
   margin: 0;
 }
 
 .foot__cols {
   display: flex;
-  gap: 48px;
+  gap: clamp(28px, 5vw, 56px);
   flex-wrap: wrap;
 }
 
@@ -42,38 +52,42 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  min-width: 150px;
+  min-width: 155px;
 }
 
 .foot__col h4 {
-  font-size: 0.74rem;
-  letter-spacing: 0.1em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--amber);
-  margin: 0 0 4px;
+  color: var(--amber-bright);
+  margin: 0 0 6px;
 }
 
 .foot__col a {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  color: var(--sage-dim);
+  gap: 7px;
+  color: rgba(220, 232, 223, 0.84);
   text-decoration: none;
   font-size: 0.88rem;
+  transition: color 0.16s ease, transform 0.16s var(--ease-out);
 }
 
 .foot__col a:hover {
   color: #fff;
+  transform: translateX(3px);
 }
 
 .foot__note {
   font-size: 0.78rem;
-  opacity: 0.65;
+  color: rgba(220, 232, 223, 0.56);
 }
 
 .foot__legal {
-  border-top: 1px solid rgba(247, 243, 234, 0.12);
-  padding: 16px 28px 24px;
-  font-size: 0.78rem;
-  opacity: 0.7;
+  border-top: 1px solid rgba(247, 243, 234, 0.1);
+  padding: 18px clamp(16px, 3vw, 28px) 26px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: rgba(220, 232, 223, 0.62);
 }

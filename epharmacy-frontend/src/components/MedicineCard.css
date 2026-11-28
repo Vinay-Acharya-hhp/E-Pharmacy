@@ -1,19 +1,23 @@
 .med-card {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-card);
   position: relative;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    transform 0.24s var(--ease-out),
+    box-shadow 0.24s var(--ease-out),
+    border-color 0.24s var(--ease-out);
 }
 
 .med-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 4px 8px rgba(15, 61, 62, 0.1), 0 14px 28px rgba(15, 61, 62, 0.12);
+  transform: translateY(-5px);
+  border-color: rgba(15, 61, 62, 0.24);
+  box-shadow: var(--shadow-lift);
 }
 
 .med-card__photo {
@@ -23,12 +27,19 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, #ffffff 0%, var(--sage) 100%);
 }
 
 .med-card__photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.med-card:hover .med-card__photo img {
+  transform: scale(1.05);
 }
 
 .med-card__monogram {
@@ -40,41 +51,47 @@
 
 .med-card__badge {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  background: var(--coral);
+  top: 12px;
+  right: 12px;
+  background: linear-gradient(135deg, #dd6239 0%, var(--coral) 100%);
   color: #fff;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 3px 8px;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 4px 10px;
   border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(209, 85, 44, 0.35);
 }
 
 .med-card__badge--out {
   top: auto;
-  bottom: 10px;
-  right: 10px;
-  background: var(--ink);
+  bottom: 12px;
+  right: 12px;
+  background: rgba(23, 33, 43, 0.86);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
 }
 
-/* Perforated tear line — the label signature */
+/* Perforated apothecary tear line with subtle edge punch notches */
 .med-card__label {
   position: relative;
-  padding: 18px 16px 16px;
+  padding: 18px 18px 18px;
   flex: 1;
   display: flex;
   flex-direction: column;
+  background: var(--surface);
 }
 
 .med-card__label::before {
   content: "";
   position: absolute;
   top: 0;
-  left: 0;
-  right: 0;
+  left: 10px;
+  right: 10px;
   height: 1px;
-  background-image: radial-gradient(circle, var(--line) 1.2px, transparent 1.2px);
+  background-image: radial-gradient(circle, var(--line) 1.3px, transparent 1.3px);
   background-size: 8px 1px;
   background-repeat: repeat-x;
 }
@@ -82,39 +99,52 @@
 .med-card__category {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--pine);
-  margin: 0 0 4px;
+  margin: 0 0 6px;
 }
 
 .med-card__name {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.18rem;
   font-weight: 600;
-  margin: 0 0 2px;
-  color: var(--ink);
+  margin: 0 0 4px;
+  color: var(--pine-dark);
   line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .med-card__manufacturer {
-  font-size: 0.82rem;
+  font-size: 0.83rem;
   color: var(--ink-soft);
-  margin: 0 0 10px;
+  margin: 0 0 12px;
 }
 
 .med-card__expiry {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
+  align-self: flex-start;
+  gap: 5px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
+  font-weight: 600;
   color: var(--coral);
-  margin: 0 0 10px;
+  background: var(--coral-soft);
+  border: 1px solid rgba(209, 85, 44, 0.22);
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin: 0 0 12px;
 }
 
 .med-card__footer {
   margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -124,19 +154,26 @@
 .med-card__price {
   display: flex;
   flex-direction: column;
-  line-height: 1.1;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
 }
 
 .med-card__price-now {
   font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: 1.05rem;
-  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--pine-dark);
 }
 
 .med-card__price-was {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--ink-soft);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
   text-decoration: line-through;
+}
+
+.med-card__footer .btn {
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  border-radius: 8px;
 }

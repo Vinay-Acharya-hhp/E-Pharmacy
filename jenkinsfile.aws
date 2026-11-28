@@ -56,7 +56,7 @@ pipeline {
             steps {
                 withCredentials([
                     gitUsernamePassword(
-                        credentialsId: 'Gitops-cred',
+                        credentialsId: 'github-gitops',
                         gitToolName: 'Default'
                     )
                 ]) {

@@ -1,29 +1,46 @@
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 18px 0 26px;
+  gap: 9px;
+  margin: 24px 0 12px;
 }
 
 .chip {
   border: 1px solid var(--line);
-  background: #fff;
+  background: rgba(255, 255, 255, 0.85);
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  padding: 7px 14px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 8px 15px;
   border-radius: 999px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  box-shadow: var(--shadow-xs);
+  transition:
+    transform 0.16s var(--ease-out),
+    border-color 0.16s var(--ease-out),
+    background 0.16s var(--ease-out),
+    color 0.16s var(--ease-out),
+    box-shadow 0.16s var(--ease-out);
 }
 
 .chip:hover {
+  transform: translateY(-1px);
   border-color: var(--pine);
-  color: var(--pine);
+  background: #fff;
+  color: var(--pine-dark);
+  box-shadow: 0 4px 10px rgba(15, 61, 62, 0.08);
 }
 
 .chip--active {
-  background: var(--pine);
-  border-color: var(--pine);
+  background: linear-gradient(135deg, var(--pine-mid) 0%, var(--pine-dark) 100%);
+  border-color: var(--pine-dark);
+  color: var(--parchment);
+  box-shadow: 0 6px 14px -4px rgba(15, 61, 62, 0.35);
+}
+
+.chip--active:hover {
+  background: linear-gradient(135deg, var(--pine) 0%, var(--pine-dark) 100%);
   color: var(--parchment);
 }

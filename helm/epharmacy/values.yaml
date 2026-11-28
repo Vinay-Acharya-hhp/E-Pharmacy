@@ -81,10 +81,10 @@ mysql:
   storage:
     size: 5Gi
     accessMode: ReadWriteOnce
-    storageClass: gp2
+    storageClass: standard
 ingress:
   enabled: true
-  className: alb
+  className: nginx
   host: ""
   tls:
     enabled: false
