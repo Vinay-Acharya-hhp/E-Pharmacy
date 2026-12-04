@@ -1,5 +1,5 @@
 #!/bin/bash
-
+#vinay
 
 cd epharmacy-frontend 
 docker build -t vinayacharya07/pharmacy-web:latest .
