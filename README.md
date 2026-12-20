@@ -4,6 +4,10 @@ A full-stack **E-Pharmacy** platform built with **Spring Boot 4 / Spring Cloud**
 
 This README documents the entire project journey **from where it started (core Spring Boot services) to everything implemented so far (containerization, caching, rate limiting, Kubernetes, Helm, AWS EKS, CI/CD, and GitOps)**.
 
+DEMO VIDEO LINK
+
+https://lnkd.in/p/d4-hDn4Y
+
 ---
 
 ## Table of Contents
